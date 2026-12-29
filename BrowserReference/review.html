@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dead Avenue / Field review</title>
+<style>
+@font-face{font-family:title;src:url(anton.woff2)}
+@font-face{font-family:mono;src:url(plex.woff2)}
+:root{color-scheme:dark;--accent:#93f5db;--muted:#acbec6;--line:#344049;--hot:#ff6648}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 4% 0,#14232e 0,#080f15 40%,#080c11 100%) fixed;color:#f1f3ee;font:16px/1.56 system-ui,sans-serif}
+main,header,footer{margin:auto;width:min(1160px,91vw)}
+header,nav,footer,.row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:23px 0;border-bottom:1px solid var(--line)}
+header b{font:24px title;letter-spacing:.01em}
+a{color:var(--accent);text-underline-offset:.23em}
+nav a,nav button,small,figcaption,summary,label{font:13px/1.4 mono,monospace;text-transform:uppercase;letter-spacing:.05em}
+nav a,nav button{text-decoration:none}
+nav button{background:none;border:none;border-bottom:2px solid transparent;padding:8px 0;color:var(--muted);cursor:pointer}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+a.launch{font:18px title;background:var(--hot);color:#080d10;padding:9px 24px;letter-spacing:.03em}
+h1,h2{font:clamp(38px,5vw,66px)/1.14 title;letter-spacing:.004em;text-transform:uppercase;margin:10px 0}
+section{padding:49px 0;border-bottom:1px solid var(--line)}
+small{color:var(--hot)}
+p{color:#bccbd1;max-width:82ch;margin:.5em 0 1.35em}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+figure{margin:0}img,video{display:block;width:100%;max-width:100%;background:#162733}
+.gallery img{aspect-ratio:844/1000;object-fit:cover}
+figcaption{color:var(--muted);padding:12px 0}
+.motion{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:26px}
+.motion video{max-height:480px;background:#0c1319}
+.motion h3{font:32px title;margin:0}
+.row{justify-content:space-between}
+.stage{--split:40%;aspect-ratio:1344/800;position:relative;margin:20px 0 15px;overflow:hidden;background:#101c22}
+.stage img,.stage input{position:absolute;inset:0;height:100%;width:100%;margin:0}
+.stage img{object-fit:cover}
+.stage img:nth-child(2){clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.stage input{opacity:0;cursor:ew-resize}
+.stage:focus-within{outline:2px solid var(--accent)}
+.divider{position:absolute;left:var(--split);top:0;height:100%;width:2px;background:#e8fff9;pointer-events:none}
+.divider:after{content:'↔';position:absolute;top:50%;width:38px;line-height:38px;text-align:center;transform:translate(-50%,-50%);border-radius:50%;background:#e8fff9;color:#071419;font-size:22px}
+label{position:absolute;background:#031018d9;color:#ecf3ed;top:4%;padding:5px 10px;left:2%}
+label.new{right:2%;left:auto;color:var(--accent)}
+details{border-top:1px solid var(--line);padding:23px 0}summary{color:var(--accent);cursor:pointer}details:first-child{border:0}
+table{border-collapse:collapse;font-size:.94em;width:100%}td,th{text-align:left;border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:top}th{color:var(--muted);font:13px mono}
+li{color:#ccd7dc;margin:12px 0}
+details h1{font-size:31px}details h2{font-size:24px;margin-top:22px}
+footer{border-bottom:0;margin-bottom:30px;font:13px mono}
+@media(max-width:680px){.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gallery figure{flex:0 0 80%;scroll-snap-align:start}.motion{grid-template-columns:1fr;gap:16px}header,nav,.row{gap:13px}nav a,nav button,label{font-size:11px}header b{font-size:21px}a.launch{font-size:16px;padding:8px 12px}section{padding:32px 0}td,th{font-size:12px;overflow-wrap:anywhere}.stage{margin:10px 0}.divider:after{width:29px;line-height:29px}}
+
+html{scroll-padding-top:20px}
+.intro{margin-bottom:8px}
+.deck{display:grid;grid-template-columns:minmax(270px,1fr) 1.3fr;gap:clamp(16px,4vw,62px);align-items:center;margin:30px 0}
+.deck video{aspect-ratio:400/470;background:#111e2a;max-height:540px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:22px}
+.choices button{display:block;color:#ebf3f5;font-size:14px;text-align:left;padding:12px 0;border-bottom:1px solid #344049;letter-spacing:0}
+.choices button span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.choices button:hover,.tabs button:hover{color:var(--accent)}
+#motion h3{margin:18px 0;font:clamp(30px,3vw,42px) title;text-transform:uppercase}
+#stats{font:13px/1.55 mono;color:var(--accent)}
+.link{font:13px/1.4 mono}
+#weapons img{aspect-ratio:5/3}
+.tabs{gap:12px 20px;margin-bottom:23px}
+details{overflow-wrap:anywhere}
+details table{display:block;overflow-x:auto}
+@media(max-width:700px){.deck{grid-template-columns:1fr}.deck video{max-height:55vh}.choices button{font-size:13px;padding:8px 0}.tabs{gap:6px 13px}.choices{margin-bottom:12px}td,th{padding-right:6px}.deck{align-items:start}}
+
+#harbor{padding-top:36px}
+.harbor-views{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center}
+.turn{display:grid;grid-template-columns:1fr 1.55fr;align-items:center;overflow:hidden;background:#191e24}
+.turn img{object-fit:contain;background:none;max-height:488px}
+.sheets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:15px 0 6px}
+.sheets button{cursor:pointer;border:0;border-bottom:2px solid transparent;background:#191e24;padding:0;color:var(--muted);font:13px mono}
+.sheets button[aria-pressed=true]{color:var(--accent);border-bottom-color:var(--accent);outline:1px solid var(--accent)}
+.sheets button:hover{color:#fff}
+.sheets span{display:block;padding:9px 0}
+#angle{color:var(--accent)}
+.caption{margin-top:13px;font-size:15px}
+.harbor-views small{display:block;margin:10px 0}
+#harbor .row{gap:8px}
+@media(max-width:880px){.harbor-views{grid-template-columns:1fr}.sheets{gap:2px}.sheets button{font-size:10px}.turn img{max-height:350px}.turn{grid-template-columns:1fr 1.3fr}}
+</style>
+</head>
+<body>
+<header><b>DEAD AVENUE</b><nav><a href="buildings.html">Buildings</a><a href="#motion">Movement</a><a href="#cast">Bosses</a><a href="#weapons">Weapons</a><a href="#compare">Compare</a><a href="index.html" download="Dead-Avenue.html">Save HTML</a><a href="Dead-Avenue.zip" download>Offline ZIP</a><a class="launch" href="./">Play game ↗</a></nav></header>
+<main>
+<section id="harbor">
+<small>New infected &nbsp; / &nbsp; Character study</small>
+<div class="row"><h1>Harbor</h1><nav><a href="#motion" id="harborWalk">Watch the gait ↗</a><a href="Harbor.glb" download>Download rig ↓</a></nav></div>
+<p>A dockworker in a storm jacket with a cracked radio and one clouded eye. Look for the orange cap on the second walker in Story or Survival. Each third walker after that wears the same gear.</p>
+<div class="harbor-views">
+<div><small>Game mesh &nbsp; / &nbsp; <span id="angle">Front · 0°</span></small>
+<div class="turn"><a id="fullBody" href="harbor-body-0.jpg"><img alt="Harbor full-body render" id="harborBody" src="harbor-body-0.jpg"></a><a id="fullFace" href="harbor-face-0.jpg"><img alt="Harbor portrait" id="harborFace" src="harbor-face-0.jpg"></a></div></div>
+<div><small>In the avenue &nbsp; / &nbsp; Three.js</small><a href="harbor-street.jpg"><img src="harbor-street.jpg" alt="Harbor and an office worker in the rain"></a>
+<p class="caption">The close mesh has 37,154 triangles. At distance it switches to 3,450. Both follow the same 45 joints. Harbor keeps the walker's speed, attacks and hitboxes.</p></div>
+</div>
+<p class="caption">Choose an angle to rotate the body and face together. Open either render above at full size.</p>
+<div class="sheets"><button type="button" data-turn="0" aria-label="Show 0 degrees" aria-pressed="true"><img alt="" src="harbor-body-0.jpg"><img alt="" src="harbor-face-0.jpg"><span>0°</span></button><button type="button" data-turn="1" aria-label="Show 45 degrees" aria-pressed="false"><img alt="" src="harbor-body-1.jpg"><img alt="" src="harbor-face-1.jpg"><span>45°</span></button><button type="button" data-turn="2" aria-label="Show 90 degrees" aria-pressed="false"><img alt="" src="harbor-body-2.jpg"><img alt="" src="harbor-face-2.jpg"><span>90°</span></button><button type="button" data-turn="3" aria-label="Show 135 degrees" aria-pressed="false"><img alt="" src="harbor-body-3.jpg"><img alt="" src="harbor-face-3.jpg"><span>135°</span></button><button type="button" data-turn="4" aria-label="Show 180 degrees" aria-pressed="false"><img alt="" src="harbor-body-4.jpg"><img alt="" src="harbor-face-4.jpg"><span>180°</span></button><button type="button" data-turn="5" aria-label="Show 225 degrees" aria-pressed="false"><img alt="" src="harbor-body-5.jpg"><img alt="" src="harbor-face-5.jpg"><span>225°</span></button><button type="button" data-turn="6" aria-label="Show 270 degrees" aria-pressed="false"><img alt="" src="harbor-body-6.jpg"><img alt="" src="harbor-face-6.jpg"><span>270°</span></button><button type="button" data-turn="7" aria-label="Show 315 degrees" aria-pressed="false"><img alt="" src="harbor-body-7.jpg"><img alt="" src="harbor-face-7.jpg"><span>315°</span></button></div>
+<details open><summary>Original design &nbsp; / &nbsp; Eight views</summary>
+<p class="caption">The concept sheet guided the silhouette, face, clothing and gear. The texture bake samples colors from all eight directions, using the close views for the face and knit cap. The in-game version has simpler teeth, a broader jacket and less surface detail.</p>
+<a href="Harbor.png"><img src="Harbor.png" alt="Original Harbor concept, eight full-body views and eight faces"></a></details>
+</section>
+<section id="motion">
+<small>01 &nbsp; / &nbsp; Motion review &nbsp; · &nbsp; 08 rigs</small>
+<h2>Infected in motion</h2>
+<p class="intro">Choose a character and press play. The camera sweeps across the front of the rig as it moves through one full stride. Each clip starts at quarter speed. Switch to game speed to see the full rhythm. The figures below the names show steps per minute at reference speed.</p>
+<div class="deck"><video id="loop" controls muted playsinline loop preload="metadata" poster="pose-walker.jpg"></video>
+<div><nav class="choices"><button data-clip="walker" aria-pressed="true" data-title="Office worker / Shamble" data-stats="120 steps/min · 1.24 m stride · 11° lean">Office worker<span>Shamble &nbsp; / &nbsp; 120 spm</span></button><button data-clip="Harbor" aria-pressed="false" data-title="Harbor / Shamble" data-stats="120 steps/min · 1.24 m stride · 11° lean">Harbor<span>Dockworker &nbsp; / &nbsp; 120 spm</span></button><button data-clip="Rigger" aria-pressed="false" data-title="Rigger / Sprint" data-stats="200 steps/min · 2.76 m stride · 19° lean">Rigger<span>Sprint &nbsp; / &nbsp; 200 spm</span></button><button data-clip="Triage" aria-pressed="false" data-title="Triage / Approach" data-stats="144 steps/min · 1.242 m stride · 15° lean">Triage<span>Approach &nbsp; / &nbsp; 144 spm</span></button><button data-clip="Vanguard" aria-pressed="false" data-title="Vanguard / March" data-stats="150 steps/min · 1.28 m stride · 8° lean">Vanguard<span>March &nbsp; / &nbsp; 150 spm</span></button><button data-clip="Blight" aria-pressed="false" data-title="Blight / Toxic" data-stats="136 steps/min · 2.28 m stride · 16° lean">Blight<span>Toxic &nbsp; / &nbsp; 136 spm</span></button><button data-clip="Warden" aria-pressed="false" data-title="Warden / Armored" data-stats="96 steps/min · 2.043 m stride · 6° lean">Warden<span>Armored &nbsp; / &nbsp; 96 spm</span></button><button data-clip="Furnace" aria-pressed="false" data-title="Furnace / Molten" data-stats="100 steps/min · 2.28 m stride · 12° lean">Furnace<span>Molten &nbsp; / &nbsp; 100 spm</span></button><button data-clip="charge" aria-pressed="false" data-title="Blight / Charge" data-stats="240 steps/min · 5.25 m stride · 30° lean">Blight<span>Charge &nbsp; / &nbsp; 240 spm</span></button></nav>
+<h3 id="who">Office worker / Shamble</h3><p id="stats">120 steps/min · 1.24 m stride · 11° lean</p>
+<nav class="tabs"><button data-rate="1" aria-pressed="true">¼ speed</button><button data-rate="4" aria-pressed="false">Game speed</button></nav>
+<a id="movie" class="link" href="loop-walker.mp4">Open slow-motion clip ↗</a></div></div>
+<p>All twelve flat-ground cycles passed. We sampled each stride at 96 intervals and measured the ankle in world space during contact. The largest joint step was 6.25° and the largest change across a loop boundary was 3.98°. No planted ankle moved 1 mm or more. All eight characters also completed a curved path and a ramp ascent with less than 1 mm of drift per uninterrupted ankle plant. These tests exclude collisions, abrupt pivots and toe movement.</p>
+<details id="biomechanics"><summary>Gait settings, limits and research</summary>%%LOCOMOTION%%<nav><a href="gait.json">Stride results ↗</a><a href="coordination.json">Arm timing ↗</a><a href="turns.json">Arc and ramp ↗</a></nav></details>
+</section>
+<section id="cast">
+<small>02 &nbsp; / &nbsp; Street portraits</small>
+<h2>Infected and bosses</h2>
+<p>Open a portrait for the full frame. These are the game meshes under warm and cool portrait lights on the avenue.</p>
+<div class="gallery"><figure><a href="Rigger.jpg"><img src="Rigger.jpg" alt="Rigger in the avenue"></a><figcaption>Rigger &nbsp; / &nbsp; Runner</figcaption></figure><figure><a href="Triage.jpg"><img src="Triage.jpg" alt="Triage in the avenue"></a><figcaption>Triage &nbsp; / &nbsp; Spitter</figcaption></figure><figure><a href="Vanguard.jpg"><img src="Vanguard.jpg" alt="Vanguard in the avenue"></a><figcaption>Vanguard &nbsp; / &nbsp; Officer</figcaption></figure><figure><a href="Blight.jpg"><img src="Blight.jpg" alt="Blight in the avenue"></a><figcaption>Blight &nbsp; / &nbsp; Toxic</figcaption></figure><figure><a href="Warden.jpg"><img src="Warden.jpg" alt="Warden in the avenue"></a><figcaption>Warden &nbsp; / &nbsp; Mech</figcaption></figure><figure><a href="Furnace.jpg"><img src="Furnace.jpg" alt="Furnace in the avenue"></a><figcaption>Furnace &nbsp; / &nbsp; Molten</figcaption></figure></div>
+</section>
+<section id="weapons">
+<small>03 &nbsp; / &nbsp; First person</small>
+<h2>Weapon handling</h2>
+<p>Select a gun to open its in-game view. Look for the curved sight guard, tinted glass, folded glove cuffs and the different wood, metal and polymer finishes. The pistol and carbine have matching earlier views.</p>
+<nav class="tabs"><button data-weapon="2" aria-pressed="true">Carbine</button><button data-weapon="2s" aria-pressed="false">Through the sight</button><button data-weapon="0" aria-pressed="false">Pistol</button><button data-weapon="1" aria-pressed="false">Pump 12</button><button data-weapon="3" aria-pressed="false">AK</button><button data-weapon="4" aria-pressed="false">Bullpup</button><button data-weapon="5" aria-pressed="false">Sniper</button><button data-weapon="6" aria-pressed="false">Launcher</button></nav>
+<a id="fullGun" href="gun-2.jpg"><img id="weapon" src="gun-2.jpg" alt="First-person carbine view"></a>
+<nav class="row" style="margin:18px 0"><a id="earlier" href="gun-2before.jpg">Earlier view ↗</a><a id="current" href="gun-2.jpg">Full frame ↗</a></nav>
+<details id="research"><summary>Mechanics, timing and physics research</summary>%%RESEARCH%%<p>The browser tests exercised all seven guns at three simulation rates. They checked ammo on seating, interruption before seating, ejection, recoil settling, hand travel on the pump and reuse of dropped objects.</p><a href="weapon.json">Weapon test data ↗</a></details>
+</section>
+
+<section>
+<small>04 &nbsp; / &nbsp; Character review</small>
+<h2>The office worker</h2>
+<p>The first rebuilt walker has a torn cheek, chipped teeth, rolled cuffs and a loose tie. Open a view for the full frame. Each still uses the in-game model with a portrait light in the rainy street.</p>
+<div class="gallery">
+<figure><a href="walker-front.jpg"><img alt="Full front view of the office worker" src="walker-front.jpg"></a><figcaption>01 &nbsp; Front</figcaption></figure>
+<figure><a href="walker-side.jpg"><img alt="Side view with bent knee and extended arms" src="walker-side.jpg"></a><figcaption>02 &nbsp; Profile</figcaption></figure>
+<figure><a href="walker-detail.jpg"><img alt="Close-up of the walker's face, teeth and eyes" src="walker-detail.jpg"></a><figcaption>03 &nbsp; Face and fabric</figcaption></figure>
+</div>
+<div class="motion"><video controls muted playsinline loop preload="metadata" poster="step.jpg" src="walker.mp4"></video>
+<div><small>Previous stride study</small><h3>In stride</h3>
+<p>Watch the weight shift from one foot to the other as the walker approaches. Its legs follow the ground distance covered. The upper body blends idle, walking and attack gestures.</p>
+<p>This earlier walk study predates the final gait tuning. It was captured on Low at 15 frames per second. The camera tracks the walker. The rig uses 45 joints, with 34,606 triangles up close and 4,150 at distance.</p>
+<nav><a href="walker.mp4">Open clip ↗</a><a href="Worker.glb" download>Download rig ↓</a></nav></div></div>
+</section>
+<section id="compare">
+<small>05 &nbsp; / &nbsp; Graphics comparison</small>
+<div class="row"><h2>Same street, same lens</h2><nav><button aria-pressed="true" data-view="">Crossing</button><button aria-pressed="false" data-view="-street">Bus stop</button></nav></div>
+<p>Drag the divider to compare both builds. Each pair uses the same 74° camera, a 1344 × 800 frame on High and a hidden HUD. Small debris, rain and enemy poses can vary between builds.</p>
+<div class="stage" id="stage">
+<img id="right" alt="Upgraded street renderer" src="after.jpg">
+<img id="left" alt="Previous street renderer" src="before.jpg">
+<label>Before</label><label class="new">After</label>
+<div class="divider"></div>
+<input id="slider" type="range" min="0" max="100" value="40" aria-label="Compare before and after">
+</div>
+<nav class="row"><a href="before.jpg" id="old">Full before ↗</a><a href="after.jpg" id="new">Full after ↗</a></nav>
+</section>
+<section>
+<small>06 &nbsp; / &nbsp; Renderer audit</small>
+<h2>Frame cost</h2>
+<table><thead><tr><th>Camera</th><th>Draw calls before</th><th>Draw calls after</th><th>Triangles before</th><th>Triangles after</th></tr></thead>
+<tbody><tr><td>Crossing</td><td>2,160</td><td>971</td><td>1,502,450</td><td>754,266</td></tr><tr><td>Bus stop</td><td>1,883</td><td>844</td><td>1,610,132</td><td>1,418,617</td></tr></tbody></table>
+<p>Counts include reflections, shadows, weapons and post-processing. These captures used Chromium with software WebGL. Frame rate on physical phones remains unverified.</p>
+<details><summary>Read the original audit</summary>%%AUDIT%%</details>
+<details id="sources"><summary>Assets, licenses and tools</summary>%%SOURCES%%</details>
+<details><summary>Scope and remaining limitations</summary><p>The cars, bus, buildings, gloves and weapons remain procedural. The movement clips use isolated lighting to reveal the silhouettes. The cast uses joint-driven falls. Full rigid-body ragdolls, fully volumetric lighting and photorealism remain out of reach in this build. Abrupt turns and cover transitions can still cause foot drift. Low skips the planar mirror, shadow maps, screen-space ambient occlusion, bloom and focus blur.</p></details>
+</section>
+</main>
+<footer><a href="./">Play Dead Avenue</a><a href="Dead-Avenue-Prompt.md" download>Updated build brief ↓</a><a href="sources.md" download>Source register ↓</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+for(const button of document.querySelectorAll('[data-turn]'))button.onclick=()=>{
+ const id=Number(button.dataset.turn)
+ for(const b of document.querySelectorAll('[data-turn]'))b.setAttribute('aria-pressed',b===button)
+ const side=['Front','Left three-quarter','Left profile','Rear left','Back','Rear right','Right profile','Right three-quarter']
+ el('angle').textContent=side[id]+' · '+id*45+'°'
+ el('fullFace').href=el('harborFace').src='harbor-face-'+id+'.jpg'
+ el('fullBody').href=el('harborBody').src='harbor-body-'+id+'.jpg'
+}
+el('harborWalk').onclick=()=>document.querySelector('[data-clip="Harbor"]').click()
+el('slider').oninput=e=>el('stage').style.setProperty('--split',e.target.value+'%')
+for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+ for(let a of document.querySelectorAll('[data-view]'))a.setAttribute('aria-pressed',a===b)
+ el('old').href=el('left').src='before'+b.dataset.view+'.jpg'
+ el('new').href=el('right').src='after'+b.dataset.view+'.jpg'
+}
+let movieRate=1,currentObject=null,sequence=0
+// The preview host may ignore byte ranges. Provide a seekable local buffer.
+async function showMovement(key,play){
+ const player=el('loop'),url='loop-'+key+'.mp4',request=++sequence
+ player.pause()
+ player.poster='pose-'+key+'.jpg'
+ el('movie').href=url
+ let next=null
+ if(location.protocol!=='file:'){
+  try{
+   const response=await fetch(url)
+   if(!response.ok)throw Error('Clip unavailable')
+   const data=await response.blob()
+   if(request!==sequence)return
+   next=URL.createObjectURL(data)
+  }catch(err){if(request!==sequence)return}
+ }
+ const old=currentObject
+ player.src=next||url
+ currentObject=next
+ if(old)URL.revokeObjectURL(old)
+ player.defaultPlaybackRate=player.playbackRate=movieRate
+ if(play)player.play().catch(()=>{})
+}
+showMovement('walker',false)
+for(let b of document.querySelectorAll('[data-rate]'))b.onclick=()=>{
+ for(let x of document.querySelectorAll('[data-rate]'))x.setAttribute('aria-pressed',x===b)
+ movieRate=Number(b.dataset.rate)
+ const player=el('loop')
+ player.defaultPlaybackRate=player.playbackRate=movieRate
+ player.play().catch(()=>{})
+}
+for(let b of document.querySelectorAll('[data-clip]'))b.onclick=()=>{
+ for(let x of document.querySelectorAll('[data-clip]'))x.setAttribute('aria-pressed',x===b)
+ showMovement(b.dataset.clip,true)
+ el('who').textContent=b.dataset.title
+ el('stats').textContent=b.dataset.stats
+}
+for(let b of document.querySelectorAll('[data-weapon]'))b.onclick=()=>{
+ for(let x of document.querySelectorAll('[data-weapon]'))x.setAttribute('aria-pressed',x===b)
+ let key=b.dataset.weapon
+ el('current').href=el('fullGun').href=el('weapon').src='gun-'+key+'.jpg'
+ el('weapon').alt='First-person '+b.textContent+' view'
+ el('earlier').hidden=!['2','0'].includes(key)
+ el('earlier').href='gun-'+key+'before.jpg'
+}
+function section(){
+ let target=el(location.hash.slice(1))
+ if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+}
+section();window.addEventListener('hashchange',section)
+</script>
+</body>
+</html>

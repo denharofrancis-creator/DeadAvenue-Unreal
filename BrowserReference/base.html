@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Dead Avenue</title><style>
+/*fonts*/
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#060e14;color:#f1f1e7;font:14px f2;overflow:hidden;--red:#ff542e;--cyan:#74f5df}
+canvas,#hud,#menu,#touch,#fx,#art{position:fixed;inset:0;width:100%;height:100%}
+#view{z-index:-3}#art{z-index:-1}#fx{pointer-events:none;z-index:-2;background:radial-gradient(ellipse,transparent 43%,#0007 100%)}
+[hidden]{display:none!important}
+#menu{display:flex;align-items:center;padding:6vw;background:linear-gradient(90deg,#04090ff2,#04090f00)}
+button{cursor:pointer;color:inherit;font:22px f1;letter-spacing:1px;text-transform:uppercase;background:#0b151bec;border:1px solid #b4cacc66;padding:10px 18px;transition:background .15s,color .15s;display:flex;align-items:center;gap:12px;justify-content:center}
+.primary,button:hover{background:var(--red);color:#0a0f11;border-color:var(--red)}.primary:hover{background:#ff8661}
+h1,h2,h3,p{margin:0}h1,h2{font:clamp(38px,9vh,120px)/1.12 f0;text-transform:uppercase}h3{font:24px f1;text-transform:uppercase}
+#panel{display:grid;gap:14px;max-width:92vw;width:420px;max-height:94vh;overflow:auto;touch-action:pan-y}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.row button{flex:1;font-size:17px}
+b{color:var(--cyan)}small{font:12px f2;color:#b4c3cb}#hud{pointer-events:none;text-transform:uppercase;text-shadow:1px 2px 4px black;font:clamp(12px,1.35vw,19px) f1;letter-spacing:1px}
+#hud>div,#touch>*{position:absolute}
+#goal{left:3%;top:5%;border-left:4px solid var(--red);padding:4px 13px;background:linear-gradient(90deg,#081016cc,transparent)}
+#goal strong{display:block;font:1.45em f1;letter-spacing:1px}
+#bank{right:3%;top:5%;text-align:right}
+#vitals{bottom:5%;left:3%;width:min(24vw,240px)}#gun{bottom:5%;right:3%;text-align:right}i{font:2.3em f0;font-style:normal;vertical-align:middle}
+meter{display:block;width:100%;height:7px;appearance:none;background:#ffffff45;margin:4px 0;border:none}meter::-webkit-meter-bar{background:none;border:0}meter::-webkit-meter-optimum-value{background:var(--c,#eee)}
+#note,#interact,#boss{left:50%;transform:translateX(-50%);text-align:center}
+#note{top:23%;font-size:1.35em;color:#fff}#interact{bottom:19%;background:#061118df;padding:10px 18px;border-bottom:2px solid var(--cyan);white-space:nowrap}#interact:empty,#boss:empty{display:none}#boss{top:12%;width:32%}
+#ret,#hit,#wound{left:50%;top:50%;transform:translate(-50%,-50%)}#ret{width:4px;height:4px;background:white;border-radius:50%;box-shadow:0 0 2px black}#ret:before,#hit:before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--s,28px);height:var(--s,28px);background:linear-gradient(white,white) center top/2px 23%,linear-gradient(white,white) center bottom/2px 23%,linear-gradient(white,white) center left/23% 2px,linear-gradient(white,white) center right/23% 2px;background-repeat:no-repeat;filter:drop-shadow(0 0 1px black)}
+#hit{transform:rotate(45deg);--s:40px}#wound{width:20vh;height:20vh;border-radius:50%;background:conic-gradient(transparent 312deg,#ff4820 360deg,#ff4820 360deg);mask:radial-gradient(transparent 61%,black 62%)}
+#touch{pointer-events:none}#touch>*{pointer-events:auto;border-radius:50%;width:10vmin;height:10vmin;padding:0;font-size:3.4vmin;background:#10192391;color:white}#stick{bottom:12%;left:6%;width:30vmin;height:30vmin;border:2px solid #fff6}#stick b{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:100%;background:#fff7}
+#touch .fire{width:19vmin;height:19vmin;background:#f513;border:2px solid #f85331;right:5%;bottom:18%}
+@media(pointer:coarse){#vitals{bottom:1%;left:2%}#gun{bottom:1%}#goal{top:2%}#bank{right:11%;top:2%}#hud{font-size:2.6vmin}#interact{font-size:2.6vmin}#panel{gap:6px}button{padding:5px 10px}}
+/*menu*/
+</style></head><body>
+<canvas id="view"></canvas><canvas id="art" hidden></canvas><div id="fx"></div>
+<div id="hud" hidden><div id="scope" hidden></div><div id="goal"></div><div id="bank"></div><div id="boss"></div><div id="note"></div><div id="vitals"></div><div id="gun"></div><div id="ret"></div><div id="hit"></div><div id="wound"></div><div id="interact"></div></div>
+<div id="touch" hidden><div id="stick"><b></b></div></div><div id="menu"><section id="panel"><b style="font:42px f0;letter-spacing:1px">DEAD AVENUE</b><span style="font:12px f2;color:#8fdccf;letter-spacing:2px">LOADING THE DISTRICT…</span></section></div><script>//bundle
+</script></body></html>

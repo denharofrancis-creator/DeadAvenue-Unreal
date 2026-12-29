@@ -1,0 +1,24 @@
+#menu.home{background:none;padding-left:8vw}
+.home #panel{--u:min(1vh,.72vw);gap:calc(1.44 * var(--u));width:calc(51 * var(--u));overflow:visible}
+.home h1{line-height:0;margin:calc(.3 * var(--u)) 0 calc(2 * var(--u)) -.3vw}
+.home canvas{position:static;width:108%;height:auto}
+.sector{font:calc(1.6 * var(--u)) f2;letter-spacing:.24em;color:#dbe1dd;display:flex;gap:14px;align-items:center}
+.sector span{display:inline-block;width:calc(5 * var(--u));height:calc(1.9 * var(--u));background:repeating-linear-gradient(90deg,#ff4726 0 15%,transparent 15% 25%);transform:skewX(-26deg);margin-left:4px}
+.mode{height:calc(8.7 * var(--u));padding:0 5%;gap:5%;font-size:calc(3.1 * var(--u));letter-spacing:1.6px;justify-content:start;background:linear-gradient(100deg,#142027ed,#131a20de);border-color:#b4cacc70;clip-path:polygon(0 0,100% 0,100% 78%,96% 100%,0 100%)}
+.mode strong{font-weight:400}
+.mode small{margin-left:auto;color:inherit;opacity:.78;font-size:calc(1.59 * var(--u));letter-spacing:1px}
+.mode.primary{background:#ff502d;border:0}.mode:hover{background:#f5ede0;color:#091118}
+.mode svg{width:1.17em;height:1.17em}.mode svg:last-child{width:.85em}
+.tools{display:flex;align-items:center;gap:9%;margin-top:calc(1.35 * var(--u))}
+.tools button{padding:5px 0;background:none;border:0;font-size:calc(2.35 * var(--u));letter-spacing:2px;color:#c3ccce;gap:.6em}
+.tools button:hover{color:var(--red)}
+.tools svg{width:1.15em;height:1.15em}
+#menu:not(.home){background:linear-gradient(90deg,#020608f5,#02080a96);backdrop-filter:blur(6px)}
+@media(max-aspect-ratio:1/1){.home #panel{--u:min(1vh,1.44vw)}#menu.home{background:linear-gradient(90deg,#000a,#0001)}}
+@media(max-height:500px){.home #panel{--u:1.1vh}#panel h2{font-size:28px}#interact{max-width:80%;white-space:normal}#interact small{font-size:9px}}
+#scope{inset:0;background:radial-gradient(circle,transparent 0 33vmin,#0006 37vmin,#030609 37.5vmin);pointer-events:none}
+#scope::before,#scope::after{position:absolute;content:'';top:50%;left:50%;width:75vmin;height:1.6px;transform:translate(-50%,-50%);background:linear-gradient(90deg,#000 48.8%,red 49%,red 51%,#000 51.2%)}
+#scope::after{transform:translate(-50%,-50%) rotate(90deg)}
+#touch .fire{right:2vmin;bottom:20%;background:#b6221580}
+#touch .pause{font-family:sans-serif}
+@media(max-aspect-ratio:1/1) and (pointer:coarse){#touch .fire{bottom:19%}#interact{max-width:90%;white-space:normal;bottom:32%}}
